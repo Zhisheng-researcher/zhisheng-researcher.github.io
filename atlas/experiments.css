@@ -148,3 +148,56 @@
 .ev-paper .ev-results .a-table .a-ours th:first-child {background:color-mix(in srgb,var(--signal) 8%,var(--paper))}
 .ev-results .finding-links {scroll-padding-inline:18px;}
 .ev-results .ev-costline {margin-top:14px;padding-top:12px;border-top:1px solid var(--line);color:var(--focus-color);font-size:.96rem;font-weight:600;font-variant-numeric:tabular-nums lining-nums}
+
+/* Data transcribed from the paper tables. */
+.ev-results .ev-conditions > .ev-switch {margin:0 0 16px}
+.ev-results .ev-text-table .ev-colgroups th {
+  text-align:center; color:var(--ink); letter-spacing:.01em;
+  border-bottom:1px solid var(--line); padding-block:8px;
+}
+.ev-results .ev-text-table .ev-colgroups th:empty {min-width:0;position:static}
+.ev-results .ev-text-table .ev-colgroups th:empty[colspan="1"] {position:sticky;left:0}
+.ev-results .ev-text-table .ev-colgroups th + th,
+.ev-results .ev-text-table .ev-divider {border-left:1px solid var(--line)}
+.ev-results .ev-text-table .ev-key {color:var(--focus-color);font-weight:650}
+.ev-results .ev-text-table td {font-variant-numeric:tabular-nums lining-nums}
+.ev-results .ev-text-table tbody th:first-child {min-width:8em;word-break:normal}
+.ev-results .ev-dense :is(th,td) {padding-inline:clamp(7px,.68vw,12px)}
+.ev-results .ev-dense thead button {gap:4px}
+.ev-results .ev-text-table.ev-long-labels tbody th:first-child {min-width:min(15rem,31vw);max-width:23em}
+.ev-results .ev-prose :is(td,th) {white-space:normal;text-align:left;line-height:1.75;font-size:.96rem}
+.ev-results .ev-prose td {min-width:14em;width:43%}
+.ev-results .ev-flag {font-family:system-ui,sans-serif;font-size:.92em}
+.ev-results .ev-flag.yes {color:var(--focus-color)}
+.ev-results .ev-flag.no {color:var(--muted)}
+.ev-results .ev-reader {
+  padding:0 clamp(14px,2vw,32px) clamp(16px,2vw,32px);
+  width:min(96vw,1600px); max-width:96vw; max-height:94dvh;
+  overflow:auto; overscroll-behavior:contain;
+}
+.ev-reader-bar {display:flex;align-items:center;gap:12px;padding:18px 0;position:sticky;top:0;z-index:4;background:var(--paper)}
+.ev-reader-bar h4 {margin-right:auto}
+.ev-reader-bar button {color:var(--focus-color);font-weight:600;white-space:nowrap;font-size:.93rem}
+.ev-reader-bar .ev-close {height:34px;width:34px;flex:none;border:1px solid var(--line);border-radius:50%;font:1.45rem/1 var(--atlas-font);color:var(--ink)}
+.ev-reader-bar .ev-close:hover {border-color:var(--focus-color)}
+.ev-reader .ev-scroll {max-height:calc(94dvh - 125px);overscroll-behavior:contain}
+.ev-reader .ev-table,.ev-results .ev-reader .a-table {font-size:clamp(1rem,1.35vw,1.3rem);width:100%}
+.ev-reader :is(.ev-table,.a-table) thead {position:sticky;top:0;z-index:3;background:var(--paper)}
+.ev-reader .ev-wide-note {display:none!important}
+.ev-results .ev-heading:has(.zoom+.ev-open-table) h4 {margin-right:auto}
+@media (max-width:710px) {
+  .ev-results .ev-text-table tbody th:first-child {min-width:min(7.6em,31vw);max-width:31vw;hyphens:auto}
+  .ev-results .ev-text-table thead th:first-child {min-width:0}
+  .ev-results .ev-text-table.ev-long-labels tbody th:first-child {min-width:30vw}
+  .ev-results .ev-text-table .ev-colgroups th {font-size:.88em}
+  .ev-results .ev-conditions > .ev-switch {margin-bottom:12px}
+  .ev-results .ev-reader-bar {gap:10px;padding:13px 0}
+  .ev-results .ev-reader-bar h4 {font-size:1rem}
+  .ev-results .ev-reader-bar .ev-copy {font-size:.82rem}
+  .ev-results .ev-reader .ev-table,.ev-results .ev-reader .a-table {font-size:1rem}
+  .ev-results .ev-reader .ev-scroll {max-height:calc(94dvh - 105px)}
+}
+@media print {
+  .ev-results .ev-conditions [data-pane]::before{content:attr(aria-label);font-weight:bold}
+  .ev-results .ev-open-table {display:none}
+}

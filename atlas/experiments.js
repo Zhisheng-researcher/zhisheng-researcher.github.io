@@ -127,6 +127,76 @@
     note.className='ev-wide-note';note.textContent='横向滑动查看其余列';
     area.after(note);
   }
+  // Reuse the live table so sorting, selected conditions and text selection work in both views.
+  const reader = document.createElement('dialog');
+  reader.className = 'ev-reader';
+  reader.setAttribute('aria-labelledby', 'ev-reader-title');
+  reader.innerHTML = '<div class="ev-reader-bar"><h4 id="ev-reader-title"></h4><button type="button" class="ev-copy" aria-live="polite">复制表格</button><button type="button" class="ev-close" aria-label="关闭表格" autofocus>×</button></div>';
+  root.append(reader);
+  reader.querySelector('.ev-close').onclick = () => reader.close();
+  reader.addEventListener('click', event => {
+    if (event.target !== reader) return;
+    const r = reader.getBoundingClientRect();
+    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) reader.close();
+  });
+  const copy = reader.querySelector('.ev-copy');
+  let resetCopy;
+  copy.onclick = async () => {
+    const table = all('table',reader).find(t => t.getClientRects().length);
+    if (!table) return;
+    // Keep the group labels when pasting multi-level headings into a spreadsheet.
+    const labels = [...table.tHead.rows].map(r => [...r.cells].flatMap(c => Array(c.colSpan).fill(c.textContent.trim())));
+    const columns = labels.at(-1).map((_,i) => labels.map(row => row[i]).filter(Boolean).join(' · '));
+    const panel = reader.querySelector('[data-pick][aria-pressed=true]');
+    if (panel) columns[0] += ' (' + panel.textContent + ')';
+    const values = [...table.tBodies[0].rows].map(r => [...r.cells].map(c => c.textContent.trim().replace(/\s+/g,' ')));
+    try {
+      await navigator.clipboard.writeText([columns,...values].map(r => r.join('\t')).join('\n'));
+      copy.textContent = '已复制';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(table);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      copy.textContent = '已选中，请复制';
+    }
+    clearTimeout(resetCopy);
+    resetCopy = setTimeout(() => {copy.textContent = '复制表格';},1800);
+  };
+  for (const block of all('.ev-data,.a-sheet')) {
+    const heading = block.querySelector(':scope > .ev-heading, :scope > .a-sheet-heading');
+    const content = block.querySelector(':scope > .ev-conditions, :scope > .ev-scroll');
+    if (!heading || !content) continue;
+    const title = heading.querySelector('h3,h4').textContent;
+    const open = document.createElement('button');
+    open.type = 'button';
+    open.className = 'ev-enlarge ev-open-table';
+    open.setAttribute('aria-label','放大表格 · '+title);
+    open.setAttribute('aria-haspopup','dialog');
+    open.innerHTML = '放大表格<svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg>';
+    heading.append(open);
+    open.onclick = () => {
+      copy.textContent = '复制表格';
+      reader.querySelector('h4').textContent = title;
+      const spacer = document.createElement('div');
+      spacer.style.height = content.getBoundingClientRect().height+'px';
+      const areas = content.matches('.ev-scroll') ? [content] : all('.ev-scroll',content);
+      const offsets = areas.map(a => a.scrollLeft);
+      content.replaceWith(spacer);
+      reader.append(content);
+      reader.showModal();
+      reader.scrollTop = 0;
+      for(const a of areas) a.scrollTo(0,0);
+      measure();
+      reader.addEventListener('close',() => {
+        spacer.replaceWith(content);
+        areas.forEach((a,i) => {a.scrollTop = 0; a.scrollLeft = offsets[i];});
+        measure();
+        open.focus({preventScroll:true});
+      },{once:true});
+    };
+  }
   for(const step of steps) {
     const points=all('.curve-point',step), buttons=all('[data-point]',step);
     if(!points.length)continue;
