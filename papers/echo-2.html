@@ -1,0 +1,129 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="大模型强化学习中的分布式异步采样"><title>ECHO-2 · 陈志盛研究成果</title><link rel="stylesheet" href="../atlas/style.css?v=241ad11b24ef"><script>try{document.documentElement.dataset.theme=localStorage.getItem('cz-atlas-theme')||'light'}catch{}</script><link rel="stylesheet" href="../atlas/typography.css?v=a13058aaf343"><link rel="stylesheet" href="../atlas/codewam.css?v=e364a4bcfd94"><link rel="stylesheet" href="../atlas/paper-tour.css?v=7ab197b11c56"><link rel="stylesheet" href="../atlas/talk.css?v=0530feb4038c"><link rel="stylesheet" href="../atlas/findings.css?v=e8283fb24e80"><script defer src="../atlas/findings.js?v=9ad49e5ae104"></script><link rel="stylesheet" href="../atlas/tables.css?v=74ee3d3a9d86"><script defer src="../atlas/tables.js?v=77ecb1e7b76e"></script></head><body class="agents"><a class="skip" href="#main">跳到正文</a><header><div class="shell head"><a class="brand" href="../index.html" aria-label="陈志盛，研究总览"><span class="mark" aria-hidden="true"><b></b><b></b><b></b></span><b>陈志盛</b></a><nav aria-label="页内导航"><a class="" href="#method">方法</a><a class="" href="#results">结果<span class="table-nav-label">与表格</span></a><a class="" href="#authors">作者</a></nav><div class="tools"><button class="directory-button" aria-haspopup="dialog">论文目录</button><button id="theme" aria-label="切换明暗主题" aria-pressed="false" title="切换明暗主题"><span>☼</span><i></i><span>☾</span></button></div></div><div class="reading-line"></div><div class="talk-bar" role="group" aria-label="逐篇讲解"><div class="shell talk-bar-inner"><a class="talk-home" href="../index.html">研究首页</a><span class="talk-current" aria-current="step">16 / 18<span class="talk-current-name"> · ECHO-2</span></span><span class="talk-cue">具身智能体的经验积累与自进化</span><a class="talk-advance" href="mineevolve.html?talk=main">下一篇 · MineEvolve →</a></div></div></header><main id="main"><div class="opening paper-opening">
+<div class="shell hero-pair article-hero">
+  <div class="hero-copy">
+    <div class="paper-meta"><a href="../index.html#agents">长程智能体自进化</a></div>
+    <div class="paper-title">
+      <h1>ECHO-2</h1>
+      <div class="actions"><a class="pill" href="https://arxiv.org/pdf/2602.02192" target="_blank" rel="noopener noreferrer">预印本</a></div>
+    </div>
+    <h2><span>大模型强化学习中的</span><span>分布式异步采样</span></h2>
+    <p class="intro">ECHO-2 将中心训练与远端轨迹采样解耦，允许采样策略在规定范围内落后于最新版本。参数分发、采样和训练因此可以并行进行，调度器再根据吞吐量、网络延迟与价格选择采样节点。</p>
+    <div class="facts"><div><b class="">4B–32B</b><span>评测模型参数规模</span></div><div><b class="">9 <small>台</small></b><span>广播消融的采样机器</span></div><div><b class="">0 <small>秒</small></b><span>完整方案的学习器等待时间</span></div></div>
+  </div>
+  <figure class="original cw-cover"><button class="zoom" data-img="../atlas/media/echo-2-figure.webp" data-caption="中央学习器发布新策略，远端节点互相转发参数。每条返回的轨迹都带着版本号，便于学习器判断它还能否用于训练。" aria-label="放大查看策略更新与远端采样"><img src="../atlas/media/echo-2-figure.webp" alt="中央学习器发布新策略，远端节点互相转发参数。每条返回的轨迹都带着版本号，便于学习器判断它还能否用于训练。"><span class="magnify" aria-hidden="true">⌕</span></button><figcaption>中央学习器发布新策略，远端节点互相转发参数。每条返回的轨迹都带着版本号，便于学习器判断它还能否用于训练。</figcaption></figure>
+</div>
+</div><section class="cw-method" id="method"><div class="shell"><div class="cw-opening"><div><p class="eyebrow">研究方法</p><h2 class="section-title">策略版本控制、参数分发与节点调度</h2></div><p>一个版本从中心发出，经由远端节点转给其他机器。等这些机器把采到的轨迹传回来，中心可能已经更新了好几次。轨迹上的版本号决定它还能不能用。<span class="tour-instructions">滚动或按左右方向键切换步骤。</span></p></div>
+ <div class="cw-track"><figure class="cw-stage " aria-label="ECHO-2 分步导览"><div class="cw-toolbar"><span>策略更新与远端采样</span><button type="button" class="cw-full" data-entire>查看全图</button></div>
+  <div class="cw-lens"><svg id="cw-camera" viewBox="0 0 1450 774" role="img" aria-label="中央学习器发布新策略，远端节点互相转发参数。每条返回的轨迹都带着版本号，便于学习器判断它还能否用于训练。"><defs><mask id="cw-spot" maskUnits="userSpaceOnUse" x="-10000" y="-10000" width="22000" height="22000"><rect x="-10000" y="-10000" width="22000" height="22000" fill="white"/><rect id="cw-hole" fill="black"/></mask></defs><image href="../atlas/media/echo-2-figure.webp" width="1450" height="774" preserveAspectRatio="none"/><rect x="-10000" y="-10000" width="22000" height="22000" fill="#f7f8fb" opacity=".82" mask="url(#cw-spot)"/><rect id="cw-outline" fill="none" stroke-width="2" vector-effect="non-scaling-stroke" rx="3"/></svg></div><div class="cw-details" role="group" aria-label="本步局部细读"></div><div class="cw-caption"><div class="cw-map" aria-label="当前聚焦位置"><img src="../atlas/media/echo-2-figure.webp" alt=""><i></i></div><div class="cw-caption-text" role="status"><small id="cw-counter">01 / 04</small><b id="cw-name">发布策略</b><span id="cw-module">Learner · Publish Policy Snapshot</span></div><div class="cw-controls"><button id="cw-prev" aria-label="上一步">‹</button><button id="cw-next" aria-label="下一步">›</button></div></div><div class="cw-timeline" aria-label="选择步骤"><a href="#step-1" data-goto="0" aria-label="第 1 步，发布策略" title="发布策略"></a><a href="#step-2" data-goto="1" aria-label="第 2 步，远端采样" title="远端采样"></a><a href="#step-3" data-goto="2" aria-label="第 3 步，筛选经验" title="筛选经验"></a><a href="#step-4" data-goto="3" aria-label="第 4 步，资源调度" title="资源调度"></a></div></figure><div class="cw-steps"><article class="cw-step" id="step-1" style="--tone:#355a8f" data-region="306.53 2.01 419.19 163.47" data-name="发布策略" data-module="Learner · Publish Policy Snapshot">
+ <p class="cw-kicker"><span>01 / 04</span>发布策略</p><h3>学习器定期发布策略快照</h3><p>中央集群每隔 κ 个学习步发布一版策略。采样机把使用的策略版本记在轨迹上。中心收到这条记录时，就知道它落后了几版。</p><div class="cw-output"><small>本步要点</small>带有版本号的策略快照交给远端采样节点。</div></article><article class="cw-step" id="step-2" style="--tone:#397667" data-region="289.27 466.8 1117.81 306.58" data-name="远端采样" data-module="Rollout Plane · P2P Broadcast">
+ <p class="cw-kicker"><span>02 / 04</span>远端采样</p><h3>节点并行交互并协助分发参数</h3><p>底部各工作节点拥有本地策略与奖励计算逻辑。采样轨迹异步上传，节点之间用流水式点对点广播分担参数分发。</p><div class="cw-output"><small>本步要点</small>工作节点并行生成带版本的轨迹，并报告吞吐。</div></article><article class="cw-step" id="step-3" style="--tone:#996119" data-region="512.14 225.47 852.89 153.64" data-name="筛选经验" data-module="Replay Buffer · Bounded Staleness Sampling">
+ <p class="cw-kicker"><span>03 / 04</span>筛选经验</p><h3>淘汰版本太旧的轨迹</h3><p>假设最多允许落后 S 个版本，学习器就只从回放区取出版本号不低于“当前版本减 S”的轨迹。较旧的记录即使刚刚传到，也不会用于这次更新。</p><div class="cw-output"><small>本步要点</small>得到满足最大版本滞后约束的训练批次。</div></article><article class="cw-step" id="step-4" style="--tone:#85475c" data-region="866.66 2.01 576.67 162.15" data-name="资源调度" data-module="Cost-Aware &amp; Overlap-Aware Provisioning">
+ <p class="cw-kicker"><span>04 / 04</span>资源调度</p><h3>根据速度和价格选择采样机</h3><p>采样节点的成本与吞吐量不同。调度结合训练时间、广播延迟和采样能力确定需求，据此调整要启用的远端节点集合。</p><div class="cw-output"><small>本步要点</small>调度结果通过右侧线路调整活跃工作节点。</div></article></div></div></div></section><section class="section result findings" id="results" aria-labelledby="findings-title">
+<div class="shell">
+<div class="findings-opening"><div><p class="eyebrow">研究发现</p>
+<h2 class="section-title" id="findings-title">参数传输与计算重叠对训练成本的影响</h2></div><p>九台机器一起采样时，如果只靠中心分发参数，学习器累计要等 131.9 秒。让机器之间也能转发参数后，传输仍在进行，但这段时间里学习器一直有可用的轨迹。</p></div>
+<section class="paper-tables" id="tables" aria-label="论文原表">
+<div class="table-heading"><h3>论文原表</h3><span class="table-status" aria-live="polite">01 / 04</span>
+<a class="to-reading" href="#result-1">逐项分析 ↓</a></div>
+<div class="table-book">
+<div class="table-switch"><button type="button" class="book-prev" aria-label="上一张原表" disabled>←</button>
+<div class="book-index" role="group" aria-label="选择原文图表">
+<a href="#table-2" aria-controls="table-2" aria-pressed="true" role="button"><span>表 2</span> 广播与调度</a>
+<a href="#table-4" aria-controls="table-4" aria-pressed="false" role="button"><span>表 4</span> 故障恢复</a>
+<a href="#table-5" aria-controls="table-5" aria-pressed="false" role="button"><span>表 5</span> 训练奖励</a>
+<a href="#table-6" aria-controls="table-6" aria-pressed="false" role="button"><span>表 6</span> 训练总成本</a>
+</div><button type="button" class="book-next" aria-label="下一张原表">→</button></div>
+<figure class="original-table" id="table-2" data-title="表 2 · 广播与调度" data-step="1" data-page="9">
+<a class="table-print" href="../atlas/tables/echo-2-2.webp" aria-label="放大查看表 2 · 广播与调度"><img src="../atlas/tables/echo-2-2.webp" alt="表 2 · 广播与调度，原文第 9 页" width="1650" height="594" style="--plate-width:900px" decoding="async" loading="eager"></a>
+<figcaption><p>先比较等待时间，再对照每步成本。互助广播和按成本调度分别解决通信等待与资源价格问题。</p><div><a class="table-pdf" href="https://arxiv.org/pdf/2602.02192v6#page=9" target="_blank" rel="noopener noreferrer">PDF 第 9 页 ↗</a>
+<button type="button" class="table-enlarge"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5"/></svg>放大查看</button></div></figcaption>
+</figure>
+<figure class="original-table" id="table-4" data-title="表 4 · 故障恢复" data-step="" data-page="17" hidden>
+<a class="table-print" href="../atlas/tables/echo-2-4.webp" aria-label="放大查看表 4 · 故障恢复"><img src="../atlas/tables/echo-2-4.webp" alt="表 4 · 故障恢复，原文第 17 页" width="2451" height="416" style="--plate-width:1260px" decoding="async" loading="lazy"></a>
+<figcaption><p>比较不同故障发生位置下的吞吐与恢复开销，检查单台采样机中断的影响。</p><div><a class="table-pdf" href="https://arxiv.org/pdf/2602.02192v6#page=17" target="_blank" rel="noopener noreferrer">PDF 第 17 页 ↗</a>
+<button type="button" class="table-enlarge"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5"/></svg>放大查看</button></div></figcaption>
+</figure>
+<figure class="original-table" id="table-5" data-title="表 5 · 训练奖励" data-step="3" data-page="18" hidden>
+<a class="table-print" href="../atlas/tables/echo-2-5.webp" aria-label="放大查看表 5 · 训练奖励"><img src="../atlas/tables/echo-2-5.webp" alt="表 5 · 训练奖励，原文第 18 页" width="2451" height="660" style="--plate-width:1260px" decoding="async" loading="lazy"></a>
+<figcaption><p>固定模型规模后，逐个数学基准核对差距。两组平均奖励接近，单项表现仍有差异。</p><div><a class="table-pdf" href="https://arxiv.org/pdf/2602.02192v6#page=18" target="_blank" rel="noopener noreferrer">PDF 第 18 页 ↗</a>
+<button type="button" class="table-enlarge"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5"/></svg>放大查看</button></div></figcaption>
+</figure>
+<figure class="original-table" id="table-6" data-title="表 6 · 训练总成本" data-step="4" data-page="18" hidden>
+<a class="table-print" href="../atlas/tables/echo-2-6.webp" aria-label="放大查看表 6 · 训练总成本"><img src="../atlas/tables/echo-2-6.webp" alt="表 6 · 训练总成本，原文第 18 页" width="1649" height="279" style="--plate-width:900px" decoding="async" loading="lazy"></a>
+<figcaption><p>两种部署都训练 100 步，学习端配置一致。比较采样硬件和总费用，可以看出节省对应的部署条件。</p><div><a class="table-pdf" href="https://arxiv.org/pdf/2602.02192v6#page=18" target="_blank" rel="noopener noreferrer">PDF 第 18 页 ↗</a>
+<button type="button" class="table-enlarge"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5"/></svg>放大查看</button></div></figcaption>
+</figure>
+</div></section>
+<dialog class="table-reader" id="table-reader" aria-labelledby="reader-title">
+<div class="reader-header"><div><span class="reader-status"></span><h3 id="reader-title"></h3></div>
+<div class="reader-tools"><button type="button" class="reader-scale" aria-pressed="false">放大细读</button>
+<button type="button" class="reader-close" aria-label="关闭原表"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4L16 16M4 16L16 4"/></svg></button></div></div>
+<div class="reader-sheet" tabindex="0" aria-label="原文图表，可点击放大"><img alt=""></div>
+<div class="reader-foot"><button type="button" class="reader-prev" aria-label="上一张原表">←</button><p aria-live="polite"></p><button type="button" class="reader-next" aria-label="下一张原表">→</button></div></dialog>
+<div class="finding-links" role="group" aria-label="选择研究发现">
+<a href="#result-1">通信等待</a>
+<a href="#result-2">资源调度</a>
+<a href="#result-3">训练质量</a>
+<a href="#result-4">端到端成本</a>
+</div>
+<div class="finding-track"><div class="finding-steps">
+<article class="finding-step" id="result-1" aria-labelledby="question-1">
+<div class="finding-text"><p class="finding-label"><span>01 / 04</span> 通信等待</p>
+<h3 id="question-1">增加采样节点与启用互助广播的对照</h3>
+<p class="finding-explanation">关闭节点互助广播后，九台采样机让学习器等待 131.9 秒。加到十台，仍要等待 84.1 秒。恢复互助广播，只用九台就将这项等待压到零。广播仍耗时 1,437 秒，只是被其他计算覆盖了。</p><div class="comparison-data" data-chart="1"><div class="compare-head"><strong>学习器步间等待 · 秒 ↓</strong></div>
+<table class="numbers" aria-label="学习器步间等待 · 秒 ↓"><thead><tr><th scope="col">广播方式</th><th scope="col">等待时间</th></tr></thead><tbody><tr><th scope="row">九台，直接广播</th><td>131.9</td></tr><tr><th scope="row">十台，直接广播</th><td>84.1</td></tr><tr><th scope="row">九台，互助广播</th><td>0.0</td></tr></tbody></table>
+<div class="compare-source"><a href="#table-2" data-read-table="2" aria-haspopup="dialog">原表 2<span aria-hidden="true"> ↗</span></a></div></div></div>
+<figure class="finding-figure" id="chart-1">
+<figcaption>学习器步间等待 · 秒 ↓</figcaption>
+<div class="finding-plot plot-bars"><div class="plot-axis" aria-hidden="true"><span>0</span><span>75</span><span>150</span></div><div class="plot-row"><span class="plot-label">九台，直接广播</span><span class="plot-track" aria-hidden="true"><i class="measure" style="width:87.933%"></i></span><span class="plot-values"><b>131.9</b></span></div><div class="plot-row"><span class="plot-label">十台，直接广播</span><span class="plot-track" aria-hidden="true"><i class="measure" style="width:56.067%"></i></span><span class="plot-values"><b>84.1</b></span></div><div class="plot-row"><span class="plot-label">九台，互助广播</span><span class="plot-track" aria-hidden="true"><i class="measure" style="width:0.000%"></i></span><span class="plot-values"><b>0.0</b></span></div></div>
+<p class="finding-note">九台直接广播的传播耗时为 1,830 秒。传播时间与学习器空等时间是不同的量。</p>
+<a class="finding-source" href="https://arxiv.org/html/2602.02192v6#S5.T2" target="_blank" rel="noopener noreferrer">表 2 ↗</a>
+</figure></article>
+<article class="finding-step" id="result-2" aria-labelledby="question-2">
+<div class="finding-text"><p class="finding-label"><span>02 / 04</span> 资源调度</p>
+<h3 id="question-2">同样做到零等待，选哪几台机器仍会影响成本</h3>
+<p class="finding-explanation">固定九台采样机和互助广播，随机启用节点也能做到零等待，但每步成本由 8.098 升至 9.339。混合价格的机器池里，如何选机器会独立影响成本。</p><div class="comparison-data" data-chart="2"><div class="compare-head"><strong>混合价格机器池 · 每步成本 ↓</strong></div>
+<table class="numbers" aria-label="混合价格机器池 · 每步成本 ↓"><thead><tr><th scope="col">调度策略</th><th scope="col">每步成本</th></tr></thead><tbody><tr><th scope="row">随机启用节点</th><td>9.339</td></tr><tr><th scope="row">按成本配置</th><td>8.098</td></tr></tbody></table>
+<div class="compare-source"><a href="#table-2" data-read-table="2" aria-haspopup="dialog">原表 2<span aria-hidden="true"> ↗</span></a></div></div></div>
+<figure class="finding-figure" id="chart-2">
+<figcaption>混合价格机器池 · 每步成本 ↓</figcaption>
+<div class="finding-plot plot-bars"><div class="plot-axis" aria-hidden="true"><span>0</span><span>5</span><span>10</span></div><div class="plot-row"><span class="plot-label">随机启用节点</span><span class="plot-track" aria-hidden="true"><i class="measure" style="width:93.390%"></i></span><span class="plot-values"><b>9.339</b></span></div><div class="plot-row"><span class="plot-label">按成本配置</span><span class="plot-track" aria-hidden="true"><i class="measure" style="width:80.980%"></i></span><span class="plot-values"><b>8.098</b></span></div></div>
+<p class="finding-note">两组的传播耗时同为 1,437 秒，学习器等待同为零。</p>
+<a class="finding-source" href="https://arxiv.org/html/2602.02192v6#S5.T2" target="_blank" rel="noopener noreferrer">表 2 ↗</a>
+</figure></article>
+<article class="finding-step" id="result-3" aria-labelledby="question-3">
+<div class="finding-text"><p class="finding-label"><span>03 / 04</span> 训练质量</p>
+<h3 id="question-3">两种模型的平均奖励差距都在半分以内</h3>
+<p class="finding-explanation">与 verl 相比，4B 模型的平均奖励低了 0.49 分，8B 模型高了 0.45 分。在这两种规模的实验中，没有观察到一致的升降趋势。</p><div class="comparison-data" data-chart="3"><div class="compare-head"><strong>五项数学评测 · 平均奖励 ↑</strong></div>
+<table class="numbers with-change" aria-label="五项数学评测 · 平均奖励 ↑"><thead><tr><th scope="col">模型</th><th scope="col">verl</th><th scope="col">ECHO-2</th><th scope="col">差值</th></tr></thead><tbody><tr><th scope="row">Qwen3-4B</th><td>34.13</td><td>33.64</td><td class="data-delta">−0.49</td></tr><tr><th scope="row">Qwen3-8B</th><td>35.30</td><td>35.75</td><td class="data-delta">+0.45</td></tr></tbody></table>
+<div class="compare-source"><a href="#table-5" data-read-table="5" aria-haspopup="dialog">原表 5<span aria-hidden="true"> ↗</span></a></div></div></div>
+<figure class="finding-figure" id="chart-3">
+<figcaption>五项数学评测 · 平均奖励 ↑</figcaption>
+<div class="finding-plot plot-pairs"><div class="finding-key"><span>verl</span><span>ECHO-2</span></div><div class="plot-axis" aria-hidden="true"><span>30</span><span>35</span><span>40</span></div><div class="plot-row"><span class="plot-label">Qwen3-4B</span><span class="plot-track" aria-hidden="true"><i class="range" style="--base:41.300%;--target:36.400%"></i></span><span class="plot-values"><b><span class="finding-sr">verl </span>34.13</b><b><span class="finding-sr">ECHO-2 </span>33.64</b></span></div><div class="plot-row"><span class="plot-label">Qwen3-8B</span><span class="plot-track" aria-hidden="true"><i class="range" style="--base:53.000%;--target:57.500%"></i></span><span class="plot-values"><b><span class="finding-sr">verl </span>35.30</b><b><span class="finding-sr">ECHO-2 </span>35.75</b></span></div></div>
+<p class="finding-note">汇总 AIME24、OmniMath、JEE、HardMath、IMO-A。平均接近仍可能掩盖单项差异。</p>
+<a class="finding-source" href="https://arxiv.org/html/2602.02192v6#A5.T5" target="_blank" rel="noopener noreferrer">附录表 5 ↗</a>
+</figure></article>
+<article class="finding-step" id="result-4" aria-labelledby="question-4">
+<div class="finding-text"><p class="finding-label"><span>04 / 04</span> 端到端成本</p>
+<h3 id="question-4">QwQ-32B 训练 100 步，成本减少约 4.6%</h3>
+<p class="finding-explanation">在匹配 GRPO 超参数的 QwQ-32B 实验中，100 步总成本少了 88 美元，约为 4.6%。两套系统使用不同的采样硬件与网络，这一节省对应论文给出的实际部署组合。</p><div class="comparison-data" data-chart="4"><div class="compare-head"><strong>QwQ-32B · 100 步总成本（美元）↓</strong></div>
+<table class="numbers" aria-label="QwQ-32B · 100 步总成本（美元）↓"><thead><tr><th scope="col">训练框架</th><th scope="col">总成本</th></tr></thead><tbody><tr><th scope="row">Prime-RL</th><td>1,914</td></tr><tr><th scope="row">ECHO-2</th><td>1,826</td></tr></tbody></table>
+<div class="compare-source"><a href="#table-6" data-read-table="6" aria-haspopup="dialog">原表 6<span aria-hidden="true"> ↗</span></a></div></div></div>
+<figure class="finding-figure" id="chart-4">
+<figcaption>QwQ-32B · 100 步总成本（美元）↓</figcaption>
+<div class="finding-plot plot-bars"><div class="plot-axis" aria-hidden="true"><span>0</span><span>1000</span><span>2000</span></div><div class="plot-row"><span class="plot-label">Prime-RL</span><span class="plot-track" aria-hidden="true"><i class="measure" style="width:95.700%"></i></span><span class="plot-values"><b>1,914</b></span></div><div class="plot-row"><span class="plot-label">ECHO-2</span><span class="plot-track" aria-hidden="true"><i class="measure" style="width:91.300%"></i></span><span class="plot-values"><b>1,826</b></span></div></div>
+<p class="finding-note">学习端均用 8 张 H100。采样端分别为内网 10 张 H100 和广域网 76 张 RTX 5090。</p>
+<a class="finding-source" href="https://arxiv.org/html/2602.02192v6#A5.T6" target="_blank" rel="noopener noreferrer">附录表 6 ↗</a>
+</figure></article>
+</div>
+<div class="finding-stage" hidden>
+<div class="finding-display" aria-live="polite" aria-atomic="true"></div>
+<div class="finding-controls">
+<button type="button" data-direction="-1" aria-label="上一组结果">←</button>
+<span class="finding-progress"></span>
+<button type="button" data-direction="1" aria-label="下一组结果">→</button>
+</div></div></div></div>
+<div class="shell finding-bridge"><h3>节点间转发减少了等待。要进一步省钱，还得考虑每台采样机的价格和速度。</h3><p>图中同一时刻有些节点在传参数，有些还在采样。对照每条轨迹上的版本号，可以看到哪些数据赶上了本轮更新，又有哪些已经太旧。</p></div>
+<div class="cw-cases shell" data-evidence><div class="cw-case-head"><div><h3>采样、参数广播与策略更新的时间分布</h3></div><div class="cw-tabs" role="group" aria-label="选择要查看的区域"><button data-box="127.02 17.02 483.57 436.41" data-note="第一批远端节点仍使用 V0 采样时，学习器已经从 V0 逐步更新至 V2。圆圈代表缓冲区中的轨迹版本。" type="button" aria-pressed="true">并行运行的 V0</button><button data-box="604.79 354.59 216.63 184.13" data-note="最下方蓝框标出了 V2 参数的传输时间。广播完成前远端继续使用 V0，完成后切换到 V2。" type="button" aria-pressed="false">V2 广播窗口</button><button data-box="1042.26 136.36 198.79 195.22" data-note="右侧缓冲区中，带黑色叉号的 V0 轨迹已超出可接受的版本差；同时仍可使用符合条件的 V2 轨迹。" type="button" aria-pressed="false">过时轨迹被丢弃</button></div></div>
+  <div class="cw-case-figure"><svg class="tour-crop" viewBox="127.02 17.02 483.57 436.41" role="img" aria-label="第一批远端节点仍使用 V0 采样时，学习器已经从 V0 逐步更新至 V2。圆圈代表缓冲区中的轨迹版本。"><defs><clipPath id="panel-crop"><rect x="127.02" y="17.02" width="483.57" height="436.41"/></clipPath></defs><image href="../atlas/media/echo-2-second.webp" width="1450" height="560" preserveAspectRatio="none" clip-path="url(#panel-crop)"/></svg></div>
+  <div class="cw-case-foot"><p class="tour-annotation" role="status">第一批远端节点仍使用 V0 采样时，学习器已经从 V0 逐步更新至 V2。圆圈代表缓冲区中的轨迹版本。</p><button type="button" class="cw-full zoom" data-img="../atlas/media/echo-2-second.webp" data-caption="采样生成、节点协助的策略广播与学习器更新按时间重叠，受策略版本滞后预算约束。">查看全图</button></div></div></section><section class="section authors" id="authors"><div class="shell bibliog"><div><p class="eyebrow">作者与论文</p><h2>ECHO-2: A Large-Scale Distributed Rollout Framework for Cost-Efficient Reinforcement Learning</h2></div><div><p class="author-list">J. Song†, M. Chen†, J. Xiao†, Q. Ren†, J. Huang, Y. Deng, C. Tong, W. Chen, S. Wang, <strong>陈志盛</strong>, Z. Bi, S. Lu, Y. Duan, X. Wang, R. Yu, W. Yang, L. Ai, E. Yang, B. Shi#</p><small>† 共同第一作者 · # 通讯作者</small><p class="pub-status">NeurIPS 2026 · 已录用</p></div></div></section></main><dialog id="directory" aria-labelledby="directory-title"><div class="dialog-head"><h2 id="directory-title">论文目录</h2><button data-close aria-label="关闭目录">×</button></div><section><h3>世界模型</h3><a class="menu-row"  href="../papers/codewam.html"><span>01</span><b>CodeWAM</b><small>驾驶世界动作模型</small></a><a class="menu-row"  href="../papers/layerroute.html"><span>02</span><b>LayerRoute</b><small>动作条件路由</small></a><a class="menu-row"  href="../papers/argussar.html"><span>03</span><b>ArgusSAR</b><small>多尺度雷达目标</small></a><a class="menu-row"  href="../papers/brain-survey.html"><span>04</span><b>Brain Foundation Models</b><small>脑基础模型综述</small></a><a class="menu-row"  href="../papers/uni-ntfm.html"><span>05</span><b>Uni-NTFM</b><small>统一脑电表征</small></a><a class="menu-row"  href="../papers/veincast.html"><span>06</span><b>VeinCast</b><small>全球中期预报</small></a><a class="menu-row"  href="../papers/weathercraft.html"><span>07</span><b>WeatherCraft</b><small>概率天气预报</small></a><a class="menu-row"  href="../papers/dust-carbon.html"><span>08</span><b>沙尘与海洋碳汇</b><small>沙尘与海洋碳汇</small></a></section><section><h3>长程智能体自进化</h3><a class="menu-row"  href="../papers/memowm.html"><span>09</span><b>MemoWM</b><small>世界模型与记忆</small></a><a class="menu-row"  href="../papers/knowme.html"><span>10</span><b>KnowMe-Bench</b><small>长期人物理解</small></a><a class="menu-row"  href="../papers/knowme-v2.html"><span>11</span><b>KnowMeBenchV2</b><small>长视频人物理解</small></a><a class="menu-row"  href="../papers/personatree.html"><span>12</span><b>PersonaTree</b><small>人物记忆的生命周期</small></a><a class="menu-row"  href="../papers/polarmem.html"><span>13</span><b>PolarMem</b><small>冲突敏感图记忆</small></a><a class="menu-row"  href="../papers/memprism.html"><span>14</span><b>MemPrism</b><small>面向任务的记忆视图</small></a><a class="menu-row"  href="../papers/flashmem.html"><span>15</span><b>FlashMem</b><small>模型内在记忆</small></a><a class="menu-row" aria-current=page href="../papers/echo-2.html"><span>16</span><b>ECHO-2</b><small>分布式轨迹采样</small></a><a class="menu-row"  href="../papers/mineevolve.html"><span>17</span><b>MineEvolve</b><small>经验驱动的自进化</small></a><a class="menu-row"  href="../papers/mc-evobench.html"><span>18</span><b>MC-EvoBench</b><small>自我改进评测</small></a></section></dialog><dialog id="viewer" aria-labelledby="image-caption"><div class="dialog-head"><b>论文原图</b><button id="pixel-zoom" aria-pressed="false">放大细读</button><button data-close aria-label="关闭大图">×</button></div><div class="viewport"><img alt=""></div><p id="image-caption"></p></dialog><footer class="shell"><a href="../index.html"><span class="mark" aria-hidden="true"><b></b><b></b><b></b></span> 陈志盛 · 研究成果</a><a href="../index.html#contact">联系作者</a><a href="#main">返回顶部</a></footer><script defer src="../atlas/atlas.js?v=c8b7ae2768a0"></script><script type="application/json" id="tour-data">{"size":[1450,774],"details":[[["发布周期",[334.23,90.33,342.78,71.83],"图中 every κ steps 表示广播按设定的学习间隔触发，训练每一步与广播每一轮可以采用不同节奏。"]],[["种子节点",[290.73,518.19,278.83,210.3],"Worker 1 首先接收策略，其本地策略与环境奖励模块用于生成采样数据。"],["节点间转发",[568.11,595.36,127.89,54.03],"P2P Broadcast 的连线连接种子与后继工作节点，减轻中心上行链路负担。"]],[["带版本轨迹",[517.36,229.41,402.67,147.68],"回放区中的条目同时携带样本、奖励和策略版本，供采样时对应检查。"],["版本过滤",[1070.39,255.81,292.03,117.34],"右侧公式 v ≥ vₜ − S 限定可接受的版本差，过时样本不进入本次学习批次。"]],[["容量配置",[870.73,3.33,431.08,86.38],"蓝色虚线框把资源成本与作业重叠同时纳入配置决策。"],["调整活跃集合",[1285.28,75.16,153.56,77.79],"Adjust Active Set 指向活动节点集合，调节的是实际参与采样的远端资源。"]]]}</script><script defer src="../atlas/figure-tour.js?v=c3795a3354cd"></script></body></html>

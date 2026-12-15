@@ -1,0 +1,129 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="长程决策中的任务自适应记忆组织"><title>MemPrism · 陈志盛研究成果</title><link rel="stylesheet" href="../atlas/style.css?v=241ad11b24ef"><script>try{document.documentElement.dataset.theme=localStorage.getItem('cz-atlas-theme')||'light'}catch{}</script><link rel="stylesheet" href="../atlas/typography.css?v=a13058aaf343"><link rel="stylesheet" href="../atlas/codewam.css?v=e364a4bcfd94"><link rel="stylesheet" href="../atlas/paper-tour.css?v=7ab197b11c56"><link rel="stylesheet" href="../atlas/talk.css?v=0530feb4038c"><link rel="stylesheet" href="../atlas/findings.css?v=e8283fb24e80"><script defer src="../atlas/findings.js?v=9ad49e5ae104"></script><link rel="stylesheet" href="../atlas/tables.css?v=74ee3d3a9d86"><script defer src="../atlas/tables.js?v=77ecb1e7b76e"></script></head><body class="agents"><a class="skip" href="#main">跳到正文</a><header><div class="shell head"><a class="brand" href="../index.html" aria-label="陈志盛，研究总览"><span class="mark" aria-hidden="true"><b></b><b></b><b></b></span><b>陈志盛</b></a><nav aria-label="页内导航"><a class="" href="#method">方法</a><a class="" href="#results">结果<span class="table-nav-label">与表格</span></a><a class="" href="#authors">作者</a></nav><div class="tools"><button class="directory-button" aria-haspopup="dialog">论文目录</button><button id="theme" aria-label="切换明暗主题" aria-pressed="false" title="切换明暗主题"><span>☼</span><i></i><span>☾</span></button></div></div><div class="reading-line"></div><div class="talk-bar" role="group" aria-label="逐篇讲解"><div class="shell talk-bar-inner"><a class="talk-home" href="../index.html">研究首页</a><span class="talk-current" aria-current="step">14 / 18<span class="talk-current-name"> · MemPrism</span></span><span class="talk-cue">长上下文中的计算复用</span><a class="talk-advance" href="flashmem.html?talk=main">下一篇 · FlashMem →</a></div></div></header><main id="main"><div class="opening paper-opening">
+<div class="shell hero-pair article-hero">
+  <div class="hero-copy">
+    <div class="paper-meta"><a href="../index.html#agents">长程智能体自进化</a></div>
+    <div class="paper-title">
+      <h1>MemPrism</h1>
+      <div class="actions"><a class="pill" href="https://arxiv.org/pdf/2608.06745" target="_blank" rel="noopener noreferrer">预印本</a><a class="pill" href="https://github.com/Feld-maxiu/MemPrism" target="_blank" rel="noopener noreferrer">代码</a></div>
+    </div>
+    <h2><span>长程决策中的</span><span>任务自适应记忆组织</span></h2>
+    <p class="intro">MemPrism 保留完整的交互记录，在每次决策前根据当前任务选择时间线、状态表等呈现方式。研究者冻结执行任务的模型，只训练负责组织记忆的策略，从而单独检验记忆结构对行动的影响。</p>
+    <div class="facts"><div><b class="">41.4%</b><span>ALFWorld 成功率</span></div><div><b class="">22.5%</b><span>EB-ALFRED 成功率</span></div><div><b class="">4</b><span>视图选择维度</span></div></div>
+  </div>
+  <figure class="original cw-cover"><button class="zoom" data-img="../atlas/media/memprism-figure.webp" data-caption="同一份交互记录可以临时排成时间线或状态表。负责选择呈现方式的策略根据任务反馈学习，执行动作的模型保持冻结。" aria-label="放大查看订房条件对照"><img src="../atlas/media/memprism-figure.webp" alt="同一份交互记录可以临时排成时间线或状态表。负责选择呈现方式的策略根据任务反馈学习，执行动作的模型保持冻结。"><span class="magnify" aria-hidden="true">⌕</span></button><figcaption>同一份交互记录可以临时排成时间线或状态表。负责选择呈现方式的策略根据任务反馈学习，执行动作的模型保持冻结。</figcaption></figure>
+</div>
+</div><section class="cw-method" id="method"><div class="shell"><div class="cw-opening"><div><p class="eyebrow">研究方法</p><h2 class="section-title">任务条件下的记忆视图选择</h2></div><p>以酒店预订为例，系统从浏览记录中提取各候选项的价格、位置和取消政策，构建便于比较的状态表。视图选择策略根据任务反馈更新。<span class="tour-instructions">滚动或按左右方向键切换步骤。</span></p></div>
+ <div class="cw-track"><figure class="cw-stage " aria-label="MemPrism 分步导览"><div class="cw-toolbar"><span>订房条件对照</span><button type="button" class="cw-full" data-entire>查看全图</button></div>
+  <div class="cw-lens"><svg id="cw-camera" viewBox="0 0 1450 684" role="img" aria-label="同一份交互记录可以临时排成时间线或状态表。负责选择呈现方式的策略根据任务反馈学习，执行动作的模型保持冻结。"><defs><mask id="cw-spot" maskUnits="userSpaceOnUse" x="-10000" y="-10000" width="22000" height="22000"><rect x="-10000" y="-10000" width="22000" height="22000" fill="white"/><rect id="cw-hole" fill="black"/></mask></defs><image href="../atlas/media/memprism-figure.webp" width="1450" height="684" preserveAspectRatio="none"/><rect x="-10000" y="-10000" width="22000" height="22000" fill="#f7f8fb" opacity=".82" mask="url(#cw-spot)"/><rect id="cw-outline" fill="none" stroke-width="2" vector-effect="non-scaling-stroke" rx="3"/></svg></div><div class="cw-details" role="group" aria-label="本步局部细读"></div><div class="cw-caption"><div class="cw-map" aria-label="当前聚焦位置"><img src="../atlas/media/memprism-figure.webp" alt=""><i></i></div><div class="cw-caption-text" role="status"><small id="cw-counter">01 / 04</small><b id="cw-name">保留经历</b><span id="cw-module">Persistent Memory Storage</span></div><div class="cw-controls"><button id="cw-prev" aria-label="上一步">‹</button><button id="cw-next" aria-label="下一步">›</button></div></div><div class="cw-timeline" aria-label="选择步骤"><a href="#step-1" data-goto="0" aria-label="第 1 步，保留经历" title="保留经历"></a><a href="#step-2" data-goto="1" aria-label="第 2 步，构建视图" title="构建视图"></a><a href="#step-3" data-goto="2" aria-label="第 3 步，决策" title="决策"></a><a href="#step-4" data-goto="3" aria-label="第 4 步，学习" title="学习"></a></div></figure><div class="cw-steps"><article class="cw-step" id="step-1" style="--tone:#355a8f" data-region="0.0 6.84 391.5 458.28" data-name="保留经历" data-module="Persistent Memory Storage">
+ <p class="cw-kicker"><span>01 / 04</span>保留经历</p><h3>留下每次操作的记录</h3><p>图左边的 T₁ 到 Tₙ 是按时间保存的操作记录。无论这一轮显示的是时间线还是表格，下一轮都可以回到这份记录里重新挑选。</p><div class="cw-output"><small>本步要点</small>得到可再次读取的事件历史。</div></article><article class="cw-step" id="step-2" style="--tone:#397667" data-region="391.5 6.84 580.0 465.12" data-name="构建视图" data-module="Task-Conditioned Relational View Construction">
+ <p class="cw-kicker"><span>02 / 04</span>构建视图</p><h3>挑出和订房有关的条件</h3><p>任务要求订到巴黎可免费取消的酒店。中栏先从过去的交互中选出相关部分，再把文字摘要、页面视觉信息和结构化事实整理成这一轮可用的视图。</p><div class="cw-output"><small>本步要点</small>把任务相关证据组织为临时视图。</div></article><article class="cw-step" id="step-3" style="--tone:#996119" data-region="971.5 6.84 471.25 465.12" data-name="决策" data-module="Task-Specific Working-Memory View">
+ <p class="cw-kicker"><span>03 / 04</span>决策</p><h3>核对三家酒店的取消政策</h3><p>表格对齐酒店、地点、价格和免费取消状态。Hilton 的取消状态仍未知，Orchid 不支持免费取消，Sheraton 则满足该项要求。</p><div class="cw-output"><small>本步要点</small>给当前动作提供可直接比较的依据。</div></article><article class="cw-step" id="step-4" style="--tone:#85475c" data-region="0.0 471.96 1442.75 205.2" data-name="学习" data-module="Train View Policy">
+ <p class="cw-kicker"><span>04 / 04</span>学习</p><h3>根据任务成败调整选择策略</h3><p>底部红色区域表示视图策略的训练。先用动作条件化的信号初始化，再用分组 GRPO 借助任务奖励或环境反馈更新策略。</p><div class="cw-output"><small>本步要点</small>学习在不同任务中选择合适的关系视图。</div></article></div></div></div></section><section class="section result findings" id="results" aria-labelledby="findings-title">
+<div class="shell">
+<div class="findings-opening"><div><p class="eyebrow">研究发现</p>
+<h2 class="section-title" id="findings-title">记忆组织方式对输入长度和任务成功率的影响</h2></div><p>在最多 50 步的 ALFWorld 实验中，给模型看完整历史，成功率是 31.4%。让 MemPrism 根据当前任务整理历史，平均输入从 1,201 个词元缩到 797 个，成功率升至 41.4%。</p></div>
+<section class="paper-tables" id="tables" aria-label="论文原表">
+<div class="table-heading"><h3>论文原表</h3><span class="table-status" aria-live="polite">01 / 04</span>
+<a class="to-reading" href="#result-1">逐项分析 ↓</a></div>
+<div class="table-book">
+<div class="table-switch"><button type="button" class="book-prev" aria-label="上一张原表" disabled>←</button>
+<div class="book-index" role="group" aria-label="选择原文图表">
+<a href="#table-1" aria-controls="table-1" aria-pressed="true" role="button"><span>表 1</span> 三类交互任务</a>
+<a href="#table-3" aria-controls="table-3" aria-pressed="false" role="button"><span>表 3</span> 分辨率对照</a>
+<a href="#table-F4" aria-controls="table-F4" aria-pressed="false" role="button">视图消融</a>
+<a href="#table-F6" aria-controls="table-F6" aria-pressed="false" role="button">任务长度</a>
+</div><button type="button" class="book-next" aria-label="下一张原表">→</button></div>
+<figure class="original-table" id="table-1" data-title="表 1 · 三类交互任务" data-step="1" data-page="5">
+<a class="table-print" href="../atlas/tables/memprism-1.webp" aria-label="放大查看表 1 · 三类交互任务"><img src="../atlas/tables/memprism-1.webp" alt="表 1 · 三类交互任务，原文第 5 页" width="2454" height="1807" style="--plate-width:1260px" decoding="async" loading="eager"></a>
+<figcaption><p>分别看两个模型区块。网页任务报告动作准确率，具身任务报告成功率，比较时应沿同一列向下读。</p><div><a class="table-pdf" href="https://arxiv.org/pdf/2608.06745v2#page=5" target="_blank" rel="noopener noreferrer">PDF 第 5 页 ↗</a>
+<button type="button" class="table-enlarge"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5"/></svg>放大查看</button></div></figcaption>
+</figure>
+<figure class="original-table" id="table-3" data-title="表 3 · 分辨率对照" data-step="" data-page="12" hidden>
+<a class="table-print" href="../atlas/tables/memprism-3.webp" aria-label="放大查看表 3 · 分辨率对照"><img src="../atlas/tables/memprism-3.webp" alt="表 3 · 分辨率对照，原文第 12 页" width="1651" height="422" style="--plate-width:900px" decoding="async" loading="lazy"></a>
+<figcaption><p>只改变记忆视图的分辨率，核对成功率、输入长度和无效动作比例。</p><div><a class="table-pdf" href="https://arxiv.org/pdf/2608.06745v2#page=12" target="_blank" rel="noopener noreferrer">PDF 第 12 页 ↗</a>
+<button type="button" class="table-enlarge"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5"/></svg>放大查看</button></div></figcaption>
+</figure>
+<figure class="original-table" id="table-F4" data-title="视图消融" data-step="2" data-page="7" hidden>
+<a class="table-print" href="../atlas/tables/memprism-F4.webp" aria-label="放大查看视图消融"><img src="../atlas/tables/memprism-F4.webp" alt="视图消融，原文第 7 页" width="1650" height="1418" style="--plate-width:900px" decoding="async" loading="lazy"></a>
+<figcaption><p>左下角对比不同的呈现形式和组织方式，右下角单独检验选择视图的策略。</p><div><a class="table-pdf" href="https://arxiv.org/pdf/2608.06745v2#page=7" target="_blank" rel="noopener noreferrer">PDF 第 7 页 ↗</a>
+<button type="button" class="table-enlarge"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5"/></svg>放大查看</button></div></figcaption>
+</figure>
+<figure class="original-table" id="table-F6" data-title="任务长度" data-step="4" data-page="8" hidden>
+<a class="table-print" href="../atlas/tables/memprism-F6.webp" aria-label="放大查看任务长度"><img src="../atlas/tables/memprism-F6.webp" alt="任务长度，原文第 8 页" width="1650" height="801" style="--plate-width:900px" decoding="async" loading="lazy"></a>
+<figcaption><p>用相同的步数上限对齐两张曲线，分别比较任务成功率和平均提示长度。</p><div><a class="table-pdf" href="https://arxiv.org/pdf/2608.06745v2#page=8" target="_blank" rel="noopener noreferrer">PDF 第 8 页 ↗</a>
+<button type="button" class="table-enlarge"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5"/></svg>放大查看</button></div></figcaption>
+</figure>
+</div></section>
+<dialog class="table-reader" id="table-reader" aria-labelledby="reader-title">
+<div class="reader-header"><div><span class="reader-status"></span><h3 id="reader-title"></h3></div>
+<div class="reader-tools"><button type="button" class="reader-scale" aria-pressed="false">放大细读</button>
+<button type="button" class="reader-close" aria-label="关闭原表"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4L16 16M4 16L16 4"/></svg></button></div></div>
+<div class="reader-sheet" tabindex="0" aria-label="原文图表，可点击放大"><img alt=""></div>
+<div class="reader-foot"><button type="button" class="reader-prev" aria-label="上一张原表">←</button><p aria-live="polite"></p><button type="button" class="reader-next" aria-label="下一张原表">→</button></div></dialog>
+<div class="finding-links" role="group" aria-label="选择研究发现">
+<a href="#result-1">任务效果</a>
+<a href="#result-2">控制呈现形式</a>
+<a href="#result-3">选择策略</a>
+<a href="#result-4">历史长度</a>
+</div>
+<div class="finding-track"><div class="finding-steps">
+<article class="finding-step" id="result-1" aria-labelledby="question-1">
+<div class="finding-text"><p class="finding-label"><span>01 / 04</span> 任务效果</p>
+<h3 id="question-1">ALFWorld 和 EB-ALFRED 的成功率都提高了</h3>
+<p class="finding-explanation">固定 Qwen2.5-VL-7B，MemPrism 在 ALFWorld 上比 MemoryOS 高 2.9 个百分点，在 EB-ALFRED 上比 LangMem 高 7.0 个百分点。两项比较分别采用了各自环境里表现最好的基线。</p><div class="comparison-data" data-chart="1"><div class="compare-head"><strong>具身任务 · 平均成功率（%）↑</strong></div>
+<table class="numbers with-change" aria-label="具身任务 · 平均成功率（%）↑"><thead><tr><th scope="col">环境</th><th scope="col">各任务最佳基线</th><th scope="col">MemPrism</th><th scope="col">差值</th></tr></thead><tbody><tr><th scope="row">ALFWorld<small>MemoryOS</small></th><td>38.5</td><td>41.4</td><td class="data-delta">+2.9</td></tr><tr><th scope="row">EB-ALFRED<small>LangMem</small></th><td>15.5</td><td>22.5</td><td class="data-delta">+7.0</td></tr></tbody></table>
+<div class="compare-source"><a href="#table-1" data-read-table="1" aria-haspopup="dialog">原表 1<span aria-hidden="true"> ↗</span></a></div></div></div>
+<figure class="finding-figure" id="chart-1">
+<figcaption>具身任务 · 平均成功率（%）↑</figcaption>
+<div class="finding-plot plot-pairs"><div class="finding-key"><span>各任务最佳基线</span><span>MemPrism</span></div><div class="plot-axis" aria-hidden="true"><span>0</span><span>25</span><span>50</span></div><div class="plot-row"><span class="plot-label">ALFWorld</span><span class="plot-track" aria-hidden="true"><i class="range" style="--base:77.000%;--target:82.800%"></i></span><span class="plot-values"><b><span class="finding-sr">各任务最佳基线 </span>38.5</b><b><span class="finding-sr">MemPrism </span>41.4</b></span></div><div class="plot-row"><span class="plot-label">EB-ALFRED</span><span class="plot-track" aria-hidden="true"><i class="range" style="--base:31.000%;--target:45.000%"></i></span><span class="plot-values"><b><span class="finding-sr">各任务最佳基线 </span>15.5</b><b><span class="finding-sr">MemPrism </span>22.5</b></span></div></div>
+<p class="finding-note">两行对照依次为 MemoryOS、LangMem。模型采用 SFT 和 GRPO 两阶段训练。</p>
+<a class="finding-source" href="https://arxiv.org/pdf/2608.06745v2#page=5" target="_blank" rel="noopener noreferrer">表 1 ↗</a>
+</figure></article>
+<article class="finding-step" id="result-2" aria-labelledby="question-2">
+<div class="finding-text"><p class="finding-label"><span>02 / 04</span> 控制呈现形式</p>
+<h3 id="question-2">呈现形式与任务条件选择的独立贡献</h3>
+<p class="finding-explanation">固定记忆内容时，从文本换为图像，成功率增加 2.86 个百分点。改成按任务动态组织，文本和图像两种形式分别提高 7.14 和 8.57 个百分点。两种形式都从动态选择中获益。</p><div class="comparison-data" data-chart="2"><div class="compare-head"><strong>ALFWorld · 成功率（%）↑</strong></div>
+<table class="numbers with-change" aria-label="ALFWorld · 成功率（%）↑"><thead><tr><th scope="col">呈现形式</th><th scope="col">固定构建</th><th scope="col">动态构建</th><th scope="col">差值</th></tr></thead><tbody><tr><th scope="row">文本呈现</th><td>30.00</td><td>37.14</td><td class="data-delta">+7.14</td></tr><tr><th scope="row">图像呈现</th><td>32.86</td><td>41.43</td><td class="data-delta">+8.57</td></tr></tbody></table>
+<div class="compare-source"><a href="#table-F4" data-read-table="F4" aria-haspopup="dialog">视图消融<span aria-hidden="true"> ↗</span></a></div></div></div>
+<figure class="finding-figure" id="chart-2">
+<figcaption>ALFWorld · 成功率（%）↑</figcaption>
+<div class="finding-plot plot-pairs"><div class="finding-key"><span>固定构建</span><span>动态构建</span></div><div class="plot-axis" aria-hidden="true"><span>25</span><span>35</span><span>45</span></div><div class="plot-row"><span class="plot-label">文本呈现</span><span class="plot-track" aria-hidden="true"><i class="range" style="--base:25.000%;--target:60.700%"></i></span><span class="plot-values"><b><span class="finding-sr">固定构建 </span>30.00</b><b><span class="finding-sr">动态构建 </span>37.14</b></span></div><div class="plot-row"><span class="plot-label">图像呈现</span><span class="plot-track" aria-hidden="true"><i class="range" style="--base:39.300%;--target:82.150%"></i></span><span class="plot-values"><b><span class="finding-sr">固定构建 </span>32.86</b><b><span class="finding-sr">动态构建 </span>41.43</b></span></div></div>
+<p class="finding-note">行内只改变视图的构建方式，列内比较呈现形式。</p>
+
+</figure></article>
+<article class="finding-step" id="result-3" aria-labelledby="question-3">
+<div class="finding-text"><p class="finding-label"><span>03 / 04</span> 选择策略</p>
+<h3 id="question-3">随机挑选同样比例的视图，成功率更低</h3>
+<p class="finding-explanation">让随机策略复现训练后各类视图的使用频率，成功率只有 30.71%。加入监督学习提高到 34.29%，再用任务反馈优化升至 41.43%。当前状态与视图之间的匹配比总体使用频率更有解释力。</p><div class="comparison-data" data-chart="3"><div class="compare-head"><strong>ALFWorld · 视图策略消融（%）↑</strong></div>
+<table class="numbers" aria-label="ALFWorld · 视图策略消融（%）↑"><thead><tr><th scope="col">选择策略</th><th scope="col">成功率</th></tr></thead><tbody><tr><th scope="row">频率匹配随机</th><td>30.71</td></tr><tr><th scope="row">监督学习</th><td>34.29</td></tr><tr><th scope="row">监督学习与 GRPO</th><td>41.43</td></tr></tbody></table>
+<div class="compare-source"><a href="#table-F4" data-read-table="F4" aria-haspopup="dialog">视图消融<span aria-hidden="true"> ↗</span></a></div></div></div>
+<figure class="finding-figure" id="chart-3">
+<figcaption>ALFWorld · 视图策略消融（%）↑</figcaption>
+<div class="finding-plot plot-bars"><div class="plot-axis" aria-hidden="true"><span>0</span><span>25</span><span>50</span></div><div class="plot-row"><span class="plot-label">频率匹配随机</span><span class="plot-track" aria-hidden="true"><i class="measure" style="width:61.420%"></i></span><span class="plot-values"><b>30.71</b></span></div><div class="plot-row"><span class="plot-label">监督学习</span><span class="plot-track" aria-hidden="true"><i class="measure" style="width:68.580%"></i></span><span class="plot-values"><b>34.29</b></span></div><div class="plot-row"><span class="plot-label">监督学习与 GRPO</span><span class="plot-track" aria-hidden="true"><i class="measure" style="width:82.860%"></i></span><span class="plot-values"><b>41.43</b></span></div></div>
+<p class="finding-note">执行任务的主干模型和视图构建模块保持冻结。</p>
+
+</figure></article>
+<article class="finding-step" id="result-4" aria-labelledby="question-4">
+<div class="finding-text"><p class="finding-label"><span>04 / 04</span> 历史长度</p>
+<h3 id="question-4">最多 50 步时，完整历史和临时记忆的差别</h3>
+<p class="finding-explanation">在最多 50 步的比较中，完整历史平均需要 1,201 个提示词元，MemPrism 只用 797 个。成功率则从 31.4% 升至 41.4%。在该设置下，整理历史同时缩短了输入并提高了完成率。</p><div class="comparison-data" data-chart="4"><div class="compare-head"><strong>最多 50 步 · 平均提示词元数 ↓</strong></div>
+<table class="numbers" aria-label="最多 50 步 · 平均提示词元数 ↓"><thead><tr><th scope="col">历史处理</th><th scope="col">词元数</th></tr></thead><tbody><tr><th scope="row">完整历史</th><td>1,201</td></tr><tr><th scope="row">MemPrism</th><td>797</td></tr></tbody></table>
+<div class="compare-source"><a href="#table-F6" data-read-table="F6" aria-haspopup="dialog">任务长度<span aria-hidden="true"> ↗</span></a></div></div></div>
+<figure class="finding-figure" id="chart-4">
+<figcaption>最多 50 步 · 平均提示词元数 ↓</figcaption>
+<div class="finding-plot plot-bars"><div class="plot-axis" aria-hidden="true"><span>0</span><span>650</span><span>1300</span></div><div class="plot-row"><span class="plot-label">完整历史</span><span class="plot-track" aria-hidden="true"><i class="measure" style="width:92.385%"></i></span><span class="plot-values"><b>1,201</b></span></div><div class="plot-row"><span class="plot-label">MemPrism</span><span class="plot-track" aria-hidden="true"><i class="measure" style="width:61.308%"></i></span><span class="plot-values"><b>797</b></span></div></div>
+<p class="finding-note">输入缩短约 33.6%。短步数时完整历史仍有小幅优势，差距随任务变长才反转。</p>
+
+</figure></article>
+</div>
+<div class="finding-stage" hidden>
+<div class="finding-display" aria-live="polite" aria-atomic="true"></div>
+<div class="finding-controls">
+<button type="button" data-direction="-1" aria-label="上一组结果">←</button>
+<span class="finding-progress"></span>
+<button type="button" data-direction="1" aria-label="下一组结果">→</button>
+</div></div></div></div>
+<div class="shell finding-bridge"><h3>在这组长任务中，挑出眼下有用的记录，比把此前的每一步都交给模型更有效。</h3><p>图中的预约记录保留了哪些操作已经完成，当前页面又有哪些选项可用。两者放在一起，模型就能判断下一步该继续填写还是返回修改。</p></div>
+<div class="cw-cases shell" data-evidence><div class="cw-case-head"><div><h3>用状态表重看一次预约任务</h3></div><div class="cw-tabs" role="group" aria-label="选择要查看的区域"><button data-box="58.0 6.4 1334.0 172.8" data-note="任务要求预约一个成人护照服务，关闭短信通知、接受条款再检查预约。上方依次给出任务、交互历史和当前页面。" type="button" aria-pressed="true">预约要求与历史</button><button data-box="58.0 179.2 645.25 179.2" data-note="左侧 A-Mem 的示例保留了第 17 步的旧条款状态；将其当作当前状态后，智能体会再次点击条款。" type="button" aria-pressed="false">旧状态造成重复动作</button><button data-box="703.25 192.0 362.5 422.4" data-note="中部 EntityState 记录字段何时更新。第 18 步条款从未勾选变为已勾选，而短信通知保持关闭。" type="button" aria-pressed="false">用状态表对齐时间</button><button data-box="1065.75 179.2 326.25 435.2" data-note="右侧检查所选服务、联系方式、短信与条款状态，满足要求后点击 Review Appointment。" type="button" aria-pressed="false">确定下一步</button></div></div>
+  <div class="cw-case-figure"><svg class="tour-crop" viewBox="58.0 6.4 1334.0 172.8" role="img" aria-label="任务要求预约一个成人护照服务，关闭短信通知、接受条款再检查预约。上方依次给出任务、交互历史和当前页面。"><defs><clipPath id="panel-crop"><rect x="58.0" y="6.4" width="1334.0" height="172.8"/></clipPath></defs><image href="../atlas/media/memprism-second.webp" width="1450" height="640" preserveAspectRatio="none" clip-path="url(#panel-crop)"/></svg></div>
+  <div class="cw-case-foot"><p class="tour-annotation" role="status">任务要求预约一个成人护照服务，关闭短信通知、接受条款再检查预约。上方依次给出任务、交互历史和当前页面。</p><button type="button" class="cw-full zoom" data-img="../atlas/media/memprism-second.webp" data-caption="Mind2Web 的预约案例展示了状态表如何把多步修改放在一起，帮助智能体判断表单是否已准备好提交。">查看全图</button></div></div></section><section class="section authors" id="authors"><div class="shell bibliog"><div><p class="eyebrow">作者与论文</p><h2>MemPrism: Task-Conditioned Relational Memory Views for Long-Horizon Agents</h2></div><div><p class="author-list"><strong>陈志盛</strong>†, B. Zeng†, B. Cao†, Z. Xie, Y. Li, J. Li, Z. Lu, X. Guan, Z. Xiao, R. Qian#, J. Song#</p><small>† 共同第一作者 · # 通讯作者</small><p class="pub-status">WWW 2027 · 在审</p></div></div></section></main><dialog id="directory" aria-labelledby="directory-title"><div class="dialog-head"><h2 id="directory-title">论文目录</h2><button data-close aria-label="关闭目录">×</button></div><section><h3>世界模型</h3><a class="menu-row"  href="../papers/codewam.html"><span>01</span><b>CodeWAM</b><small>驾驶世界动作模型</small></a><a class="menu-row"  href="../papers/layerroute.html"><span>02</span><b>LayerRoute</b><small>动作条件路由</small></a><a class="menu-row"  href="../papers/argussar.html"><span>03</span><b>ArgusSAR</b><small>多尺度雷达目标</small></a><a class="menu-row"  href="../papers/brain-survey.html"><span>04</span><b>Brain Foundation Models</b><small>脑基础模型综述</small></a><a class="menu-row"  href="../papers/uni-ntfm.html"><span>05</span><b>Uni-NTFM</b><small>统一脑电表征</small></a><a class="menu-row"  href="../papers/veincast.html"><span>06</span><b>VeinCast</b><small>全球中期预报</small></a><a class="menu-row"  href="../papers/weathercraft.html"><span>07</span><b>WeatherCraft</b><small>概率天气预报</small></a><a class="menu-row"  href="../papers/dust-carbon.html"><span>08</span><b>沙尘与海洋碳汇</b><small>沙尘与海洋碳汇</small></a></section><section><h3>长程智能体自进化</h3><a class="menu-row"  href="../papers/memowm.html"><span>09</span><b>MemoWM</b><small>世界模型与记忆</small></a><a class="menu-row"  href="../papers/knowme.html"><span>10</span><b>KnowMe-Bench</b><small>长期人物理解</small></a><a class="menu-row"  href="../papers/knowme-v2.html"><span>11</span><b>KnowMeBenchV2</b><small>长视频人物理解</small></a><a class="menu-row"  href="../papers/personatree.html"><span>12</span><b>PersonaTree</b><small>人物记忆的生命周期</small></a><a class="menu-row"  href="../papers/polarmem.html"><span>13</span><b>PolarMem</b><small>冲突敏感图记忆</small></a><a class="menu-row" aria-current=page href="../papers/memprism.html"><span>14</span><b>MemPrism</b><small>面向任务的记忆视图</small></a><a class="menu-row"  href="../papers/flashmem.html"><span>15</span><b>FlashMem</b><small>模型内在记忆</small></a><a class="menu-row"  href="../papers/echo-2.html"><span>16</span><b>ECHO-2</b><small>分布式轨迹采样</small></a><a class="menu-row"  href="../papers/mineevolve.html"><span>17</span><b>MineEvolve</b><small>经验驱动的自进化</small></a><a class="menu-row"  href="../papers/mc-evobench.html"><span>18</span><b>MC-EvoBench</b><small>自我改进评测</small></a></section></dialog><dialog id="viewer" aria-labelledby="image-caption"><div class="dialog-head"><b>论文原图</b><button id="pixel-zoom" aria-pressed="false">放大细读</button><button data-close aria-label="关闭大图">×</button></div><div class="viewport"><img alt=""></div><p id="image-caption"></p></dialog><footer class="shell"><a href="../index.html"><span class="mark" aria-hidden="true"><b></b><b></b><b></b></span> 陈志盛 · 研究成果</a><a href="../index.html#contact">联系作者</a><a href="#main">返回顶部</a></footer><script defer src="../atlas/atlas.js?v=c8b7ae2768a0"></script><script type="application/json" id="tour-data">{"size":[1450,684],"details":[[["历史观测",[14.5,294.12,362.5,171.0],"两张带时间标记的页面快照表示在不同时间步记录下的观测。"]],[["目的与约束",[398.75,164.16,565.5,82.08],"任务句明确给出目的地 Paris 和 free cancellation 两个约束，它们决定哪些事实值得并列比较。"],["证据来源",[406.0,287.28,558.25,177.84],"三列分别展示文字摘要、视觉上下文和结构化事实，它们指向同一次决策需要的信息。"]],[["可取消这一列",[1290.5,198.36,152.25,266.76],"问号、红叉和绿勾分别表示状态未知、不满足和满足。读这一列可直接区分三个候选项。"]],[["反馈与策略更新",[623.5,485.64,797.5,177.84],"Grouped GRPO 与 Update View Policy 位于红色底栏，更新对象是视图选择策略。"]]]}</script><script defer src="../atlas/figure-tour.js?v=c3795a3354cd"></script></body></html>

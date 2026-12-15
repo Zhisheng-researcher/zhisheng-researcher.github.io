@@ -1,0 +1,196 @@
+/* Each result is readable with its own chart before the desktop tour initializes. */
+.findings {
+  padding-top: clamp(34px, 4.5vh, 58px);
+  --focus-color: var(--accent2);
+  --comparison: #52658d;
+  --grid-line: color-mix(in srgb, var(--ink) 12%, transparent);
+  background: color-mix(in srgb, var(--grid) 14%, var(--bg));
+}
+[data-theme=dark] .findings { --comparison: #bccbf3; }
+.findings-opening {
+  display: grid;
+  align-items: end;
+  grid-template-columns: 1.13fr .87fr;
+  gap: 6%;
+}
+.findings-opening .section-title {
+  font-size: clamp(1.95rem, 3.3vw, 3.4rem);
+  text-wrap: pretty;
+  margin-bottom: 0;
+}
+.findings-opening > p, .finding-bridge { color: var(--muted); font-size: 1.04rem; line-height: 1.9; }
+.finding-links { display: flex; flex-wrap: wrap; gap: 6px 9px; margin: 28px 0 11px; }
+.finding-links a {
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--surface);
+  padding: 5px 15px;
+  font-size: .87rem;
+  font-weight: 600;
+}
+.finding-links a:hover { border-color: var(--focus-color); }
+.finding-links a[aria-current=step] { color: var(--paper); background: var(--ink); }
+.finding-track { position: relative; }
+.finding-step { padding-block: 30px; border-bottom: 1px solid var(--line); scroll-margin-top: 16px; }
+.finding-text { padding: 6px 0 6px 18px; border-left: 3px solid transparent; }
+.finding-label { font-weight: 650; color: var(--focus-color); font-size: .86rem; }
+.finding-label span { display: inline-block; margin-right: .6em; font-variant-numeric: tabular-nums; letter-spacing: .055em; }
+.finding-text h3 { margin: 10px 0 13px; font-size: clamp(1.4rem, 1.95vw, 2rem); letter-spacing: -.04em; line-height: 1.38; text-wrap: pretty; }
+.finding-explanation { color: var(--muted); line-height: 1.87; font-size: clamp(1rem, 1.13vw, 1.12rem); }
+.finding-step > .finding-figure, .finding-stage {
+  background: var(--paper);
+  border-radius: 19px;
+  border: 1px solid var(--line);
+  box-shadow: 0 16px 42px -28px #17243f40;
+  margin-top: 20px;
+  overflow: hidden;
+}
+.finding-figure { position: relative; padding: clamp(22px, 2.1vw, 34px); }
+.finding-figure figcaption { color: var(--ink); font-size: clamp(1.1rem, 1.52vw, 1.5rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.4; }
+.finding-source { color: var(--focus-color); font-size: .88rem; font-weight: 600; display: inline-block; margin-top: 10px; }
+.finding-source:hover { text-decoration: underline; text-underline-offset: .22em; }
+.finding-note { font-size: .89rem; color: var(--muted); line-height: 1.68; }
+.finding-flow { margin: 20px 0; }
+.finding-flow div { display: grid; grid-template-columns: minmax(7em, 30%) 1fr; gap: 12px; align-items: baseline; border-top: 1px solid var(--line); padding: 13px 0; }
+.finding-flow dt { font-size: .88rem; color: var(--muted); }
+.finding-flow dd { margin: 0; font-size: 1.06rem; font-weight: 650; }
+.finding-plot {
+  --labels: 27%;
+  --numbers: 6em;
+  --col-gap: 13px;
+  display: grid;
+  grid-template-columns: var(--labels) minmax(0, 1fr) var(--numbers);
+  column-gap: var(--col-gap);
+  margin: 21px 0;
+  align-items: center;
+  font-size: clamp(.92rem, 1.15vw, 1.08rem);
+  font-variant-numeric: tabular-nums;
+}
+.plot-pairs { --numbers: 8.3em; }
+.plot-bars { --labels: 33%; --numbers: 4.5em; }
+.plot-interval { --labels: 17%; --numbers: 12em; }
+.finding-key { display: flex; flex-wrap: wrap; gap: 4px 22px; grid-column: 1/-1; margin-bottom: 13px; font-size: .9em; }
+.finding-key span { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; }
+.finding-key span:first-child, .plot-pairs b:first-child { color: var(--comparison); }
+.finding-key span:last-child, .plot-values b { color: var(--focus-color); }
+.finding-key span::before, .range::before, .range::after, .sample::after {
+  content: ""; display: block; box-sizing: border-box; border-radius: 50%; width: 10px; height: 10px;
+  border: 2px solid var(--comparison); background: var(--paper);
+}
+.finding-key span:last-child::before, .range::after, .sample::after { border-color: var(--focus-color); background: var(--focus-color); }
+.plot-axis { position: relative; grid-column: 2; display: flex; justify-content: space-between; color: var(--muted); font-size: .79em; margin-bottom: 5px; }
+.plot-axis span:nth-child(2) { position: absolute; left: 50%; transform: translateX(-50%); }
+.plot-row { display: grid; grid-column: 1/-1; grid-template-columns: subgrid; align-items: center; }
+.plot-label { font-size: .92em; overflow-wrap: anywhere; font-weight: 550; line-height: 1.32; }
+.plot-track { height: 100%; min-height: clamp(32px, 4.8vh, 52px); position: relative; background: linear-gradient(to right,var(--grid-line) 1px,transparent 1px) 0 0/25% 100%; border-right: 1px solid var(--grid-line); }
+.plot-track::before { content: ""; position: absolute; width: 100%; height: 1px; top: 50%; background: var(--grid-line); }
+.plot-track i { position: absolute; top: 50%; transform: translateY(-50%); display: block; }
+.measure { height: 9px; border-radius: 0 4px 4px 0; background: var(--comparison); }
+.plot-row:last-child .measure { background: var(--focus-color); }
+.plot-bars .plot-row:not(:last-child) b { color: var(--comparison); }
+.range, .sample { inset-inline: 0; height: 3px; }
+.range { background: linear-gradient(to right, transparent min(var(--base),var(--target)), var(--focus-color) 0 max(var(--base),var(--target)), transparent 0); }
+.range::before, .range::after, .sample::after { position: absolute; top: 50%; transform: translate(-50%, -50%); }
+.range::before { left: var(--base); width: 13px; height: 13px; }
+.range::after { left: var(--target); width: 9px; height: 9px; }
+.sample { background: linear-gradient(to right, transparent var(--left), var(--comparison) 0 var(--right), transparent 0); }
+.sample::after { left: var(--mean); }
+.plot-interval .plot-track::after { content: ""; position: absolute; inset: 0 auto 0 50%; width: 1px; background: var(--ink); opacity: .5; }
+.plot-values { display: flex; gap: .65em; justify-content: flex-end; align-items: baseline; white-space: nowrap; }
+.plot-pairs .plot-values b { flex: 1; text-align: right; }
+.plot-interval .plot-values span { font-size: .86em; }
+.finding-sr { position: absolute; overflow: hidden; clip-path: inset(50%); width: 1px; height: 1px; }
+.finding-bridge { padding-top: clamp(24px, 3.2vw, 44px); text-wrap: pretty; }
+.finding-bridge h3 { color: var(--ink); font-size: clamp(1.34rem, 2vw, 1.95rem); line-height: 1.5; letter-spacing: -.035em; text-wrap: balance; max-width: 37em; }
+.finding-bridge p { max-width: 56em; margin-top: .85em; }
+@media (min-width: 941px) and (min-height: 660px) {
+  .finding-bridge { border-top: 1px solid var(--line); }
+}
+.finding-stage[hidden], .finding-figure[hidden] { display: none; }
+.finding-track.guided { display: grid; grid-template-columns: minmax(0,.79fr) minmax(0,1.21fr); gap: 4%; align-items: start; }
+.guided .finding-step { min-height: clamp(335px, 53svh, 530px); display: grid; align-content: center; }
+.guided .finding-step:last-child { min-height: max(53svh, var(--last-space, 530px)); padding-bottom: 74px; border: 0; }
+.guided .finding-step.active .finding-text { border-color: var(--focus-color); }
+.guided .finding-step:not(.active) h3 { color: var(--muted); }
+.finding-stage { position: sticky; top: var(--finding-top,118px); margin-bottom: 24px; }
+/* Keep the last plot measurable without changing the height of the visible plot. */
+.finding-display .finding-figure:last-child[hidden] {
+  display: block;
+  position: absolute;
+  inset: 0 0 auto;
+  visibility: hidden;
+  pointer-events: none;
+}
+.finding-controls { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding: 10px 20px; gap: 10px; }
+.finding-controls button {
+  display: grid; place-items: center; width: 36px; height: 36px; line-height: 1; font-size: 1.25rem;
+  border-radius: 50%; border: 1px solid var(--line); background: var(--bg); flex: none;
+}
+.finding-controls button:disabled { opacity: .32; cursor: default; }
+.finding-controls button:enabled:hover { color: var(--focus-color); border-color: currentColor; }
+.finding-progress { font-size: .91rem; font-weight: 600; }
+@media (prefers-reduced-motion: no-preference) {
+  .finding-stage .finding-figure:not([hidden]) { animation: finding-arrive .3s ease-out; }
+  @keyframes finding-arrive { from { opacity: .5; transform: translateY(5px); } }
+}
+@media (max-width: 940px), (max-height: 659px) {
+  .finding-text { padding: 0; border: 0; }
+  .finding-note { font-size: .87rem; }
+  .findings-opening { grid-template-columns: 1fr; gap: 14px; }
+  .finding-step { padding-block: 24px; }
+  .finding-links { gap: 7px; margin-top: 18px; }
+  .finding-links a { font-size: .82rem; padding: 5px 11px; }
+  .finding-explanation, .finding-bridge, .findings-opening > p { font-size: .97rem; line-height: 1.8; }
+}
+@media (max-width: 590px) {
+  .finding-figure { padding: 18px 15px; }
+  .finding-plot { --col-gap: 9px; --labels: 31%; --numbers: 4em; margin: 16px 0; }
+  .plot-pairs { --numbers: 6.2em; }
+  .plot-bars { --labels: 38%; }
+  .plot-label { font-size: .84em; }
+  .plot-values { gap: .4em; font-size: .9em; }
+  .plot-interval { --labels: 26%; --numbers: 0px; }
+  .plot-interval .plot-track, .plot-interval .plot-axis { grid-column: 2/-1; }
+  .plot-interval .plot-values { grid-column: 2/-1; justify-content: center; }
+  .finding-flow div { grid-template-columns: 1fr; gap: 4px; padding-block: 9px; }
+  .finding-flow dd { font-size: 1rem; }
+}
+@media (max-width: 370px) {
+  .plot-pairs { --numbers: 6em; --labels: 30%; }
+  .plot-pairs .plot-axis span:nth-child(2) { display: none; }
+}
+/* Two measurements at each forecast horizon or experience checkpoint. */
+.result-curve { margin: 14px 0 17px; }
+.curve-key { display: flex; align-items: baseline; gap: 6px 24px; flex-wrap: wrap; font-size: .94rem; font-weight: 600; }
+.curve-key span { display: inline-flex; gap: 8px; align-items: baseline; color: var(--comparison); }
+.curve-key span:last-child { color: var(--focus-color); }
+.curve-key span::before { content: ""; width: 22px; border-top: 2px dashed currentColor; align-self: center; }
+.curve-key span:last-child::before { border-top-style: solid; }
+.curve-key b { font-size: 1.18em; font-variant-numeric: tabular-nums; }
+.curve-grid { position: relative; height: clamp(140px, 21svh, 210px); margin: 20px 20px 0 47px; }
+.curve-grid svg { position: absolute; width: 100%; height: 100%; inset: 0; overflow: visible; }
+.curve-grid polyline { stroke: var(--comparison); fill: none; stroke-width: 2px; stroke-dasharray: 5 4; }
+.curve-grid polyline:last-child { stroke: var(--focus-color); stroke-width: 2.5px; stroke-dasharray: none; }
+.curve-tick { position: absolute; right: 100%; padding-right: 11px; transform: translateY(-50%); color: var(--muted); font-size: .82rem; }
+.curve-grid { background: linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 100% 50%; border-bottom: 1px solid var(--grid-line); }
+.curve-point { position: absolute; top: 0; height: 100%; padding: 0; width: min(12%, 48px); transform: translateX(-50%); font-size: .88rem; color: var(--muted); }
+.curve-point::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--grid-line); }
+.curve-point[aria-pressed=true]::before, .curve-point:hover::before { background: var(--focus-color); opacity: .55; }
+.curve-point i { width: 12px; height: 12px; border-radius: 50%; position: absolute; left: 50%; transform: translate(-50%, -50%); border: 2px solid var(--comparison); background: var(--paper); top: var(--a); }
+.curve-point i + i { width: 8px; height: 8px; border: 0; background: var(--focus-color); top: var(--b); }
+.curve-point[aria-pressed=true] i + i { box-shadow: 0 0 0 5px color-mix(in srgb, var(--focus-color) 20%, transparent); }
+.curve-point span { position: absolute; top: calc(100% + 5px); left: 50%; transform: translateX(-50%); min-width: 24px; }
+.curve-point[aria-pressed=true] span { color: var(--focus-color); font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
+.curve-caption { margin-top: 34px; text-align: center; font-size: .81rem; color: var(--muted); }
+@media (max-width: 590px) {
+  .curve-key { gap: 4px 13px; font-size: .84rem; }
+  .curve-key span { gap: 5px; }
+  .curve-key span::before { width: 14px; }
+  .curve-grid { margin-left: 38px; margin-right: 14px; }
+  .curve-point span { font-size: .79rem; }
+}
+
+@media (max-width: 400px) {
+  .findings .cw-case-foot { flex-wrap: wrap; gap: 10px; }
+  .findings .cw-case-foot .cw-full { white-space: nowrap; }
+}
